@@ -25,12 +25,45 @@ session bus
 Addressing
 Let's just recap how your program gets all the way from not even being connected to a bus, to finding a method it wants to call or a signal it wants to listen for. Apart from the interface, which as we've seen can usually be omitted, each of these steps is a matter of identifying something that will be needed in the next step:
 
-A...	is identified by a(n)...	which looks like...	and is chosen by...
-Bus	address	unix:path=/var/run/dbus/system_bus_socket	system configuration
-Connection	bus name	:34-907 (unique) or com.mycompany.TextEditor (well-known)	D-Bus (unique) or the owning program (well-known)
-Object	path	/com/mycompany/TextFileManager	the owning program
-Interface	interface name	org.freedesktop.Hal.Manager	the owning program
-Member	member name	ListNames	the owning program
+<table class="mointable">
+        <tr>
+            <td><strong>A...</strong>  </td>
+            <td><strong>is identified by a(n)...</strong>  </td>
+            <td><strong>which looks like...</strong>  </td>
+            <td><strong>and is chosen by...</strong></td>
+        </tr>
+        <tr>
+            <td>Bus  </td>
+            <td>address  </td>
+            <td><code>unix:path=/var/run/dbus/system_bus_socket</code>  </td>
+            <td>system configuration</td>
+        </tr>
+        <tr>
+            <td>Connection  </td>
+            <td>bus name  </td>
+            <td><code>:34-907</code> (<em>unique</em>) or <code>com.mycompany.TextEditor</code> (<em>well-known</em>)  </td>
+            <td>D-Bus (<em>unique</em>) or the owning program (<em>well-known</em>)</td>
+        </tr>
+        <tr>
+            <td>Object  </td>
+            <td>path  </td>
+            <td><code>/com/mycompany/TextFileManager</code>  </td>
+            <td>the owning program</td>
+        </tr>
+        <tr>
+            <td><em>Interface</em>  </td>
+            <td><em>interface name</em>  </td>
+            <td><code>org.freedesktop.Hal.Manager</code>  </td>
+            <td><em>the owning program</em></td>
+        </tr>
+        <tr>
+            <td>Member  </td>
+            <td>member name  </td>
+            <td><code>ListNames</code>  </td>
+            <td>the owning program</td>
+        </tr>
+</table>
+
 Most of these identifiers are also structured as paths themselves: parts of addresses may be; well-known bus names are; object paths are; and interface names are, too. This gets confusing sometimes, especially since related names are often chosen to look very similar--a connection org.freedesktop.Hal may provide an object /org/freedesktop/Hal/Manager that implements an interface org.freedesktop.Hal.Manager. The use of slashes in some identifiers and dots in others also takes some getting used to.
 
 ### http://dbus.freedesktop.org/doc/dbus-tutorial.html
